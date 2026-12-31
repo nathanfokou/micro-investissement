@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: micro-invest
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/microinvest}
+    username: ${DB_USERNAME:microinvest}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: 1h
+    issuer: micro-invest
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
+  invest:
+    monthly-fee: 1.00
+    tax-rate: 0.15
+  fees:
+    cron: "0 0 2 1 * *"
+    zone: UTC
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
